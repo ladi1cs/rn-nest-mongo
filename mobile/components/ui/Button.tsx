@@ -34,15 +34,16 @@ const btnSizeMap = {
 interface ButtonProps {
     title: string;
     width?: number;
+    isLink?: boolean;
     type?: ButtonType;
     size?: ButtonSize;
     onPress: () => void;
 }
 
 export default function Button(props: ButtonProps) {
-    const { title, width, onPress, type = "default", size = 'large' } = props;
+    const { title, width, onPress, type = "default", size = 'large', isLink = false } = props;
 
-    const styles = getStyles({width, type, size})
+    const styles = getStyles({width, type, size, noBackground: isLink})
     return (
         <View style={styles.container}>
             <TouchableOpacity
@@ -65,20 +66,22 @@ const getStyles = (props: any) => StyleSheet.create({
     button: {
         width: props.width,
         height: btnSizeMap[props.size]?.height,
-        backgroundColor: bgColorMap[props.type],
+        backgroundColor: props.noBackground ? Colors.common.background : bgColorMap[props.type],
         paddingVertical: btnSizeMap[props.size]?.padding,
         paddingHorizontal: btnSizeMap[props.size]?.padding * 2,
         borderRadius: 12,
         alignItems: "center",
         justifyContent: "center",
+        ...(!props.noBackground && {
         shadowColor: "#000",
         shadowOffset: { width: 0, height: 2 },
         shadowOpacity: 0.25,
         shadowRadius: 3.5,
-        elevation: 5, 
+        elevation: 5
+        })
     },
     text: {
-        color: Colors.common.background,
+        color: props.noBackground ? bgColorMap[props.type] : Colors.common.background,
         fontSize: btnSizeMap[props.size]?.fontSize,
         fontWeight: "600",
     },

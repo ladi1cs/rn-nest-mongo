@@ -1,36 +1,51 @@
 import * as React from 'react'
 import { Alert, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { useSignUp } from '@clerk/clerk-expo'
-import { Link, useRouter } from 'expo-router'
+import { Link, useNavigation, useRouter } from 'expo-router'
+import { registerUser } from '@/utils/authFB'
+import AuthForm from '@/forms/AuthForm'
 
 export default function SignUpScreen() {
   const { isLoaded, signUp, setActive } = useSignUp()
   const router = useRouter()
 
-  const [emailAddress, setEmailAddress] = React.useState('')
-  const [password, setPassword] = React.useState('')
+  // const [emailAddress, setEmailAddress] = React.useState('')
+  // const [password, setPassword] = React.useState('')
   const [pendingVerification, setPendingVerification] = React.useState(false)
   const [code, setCode] = React.useState('')
 
   // Handle submission of sign-up form
-  const onSignUpPress = async () => {
+  const onSignUpPress = async (emailAddress: string, password: string) => {
     if (!isLoaded) return
 
-    console.log(emailAddress, password)
+    // console.log(emailAddress, password)
+   
+    // const navigation = useNavigation();
 
+    // React.useLayoutEffect(() => {
+    //   navigation.setOptions({
+    //     headerTitle: '',
+    //     headerLeft: () => null,
+    //     headerBackTitleVisible: false,
+    //   });
+    // }, [navigation]);
     // Start sign-up process using email and password provided
     try {
-      await signUp.create({
-        emailAddress,
-        password,
-      })
+      if(process.env.EXPO_PUBLIC_AUTH_PROVIDER === "clerk"){
+       
+        await signUp.create({ emailAddress, password })
 
-      // Send user an email with verification code
-      await signUp.prepareEmailAddressVerification({ strategy: 'email_code' })
+        // Send user an email with verification code
+        await signUp.prepareEmailAddressVerification({ strategy: 'email_code' })
 
-      // Set 'pendingVerification' to true to display second form
-      // and capture OTP code
-      setPendingVerification(true)
+        // Set 'pendingVerification' to true to display second form
+        // and capture OTP code
+        setPendingVerification(true)
+      } else {
+        await registerUser(emailAddress, password);
+        //router.replace('/');
+        router.navigate('/(auth)/sign-in')
+      }
     } catch (err) {
       // See https://clerk.com/docs/custom-flows/error-handling
       // for more info on error handling
@@ -83,33 +98,35 @@ export default function SignUpScreen() {
       </>
     )
   }
+ 
+  return (<AuthForm onSignup={onSignUpPress} onLogin={() => router.navigate('/(auth)/sign-in')} isLogin={false}/>)
 
-  return (
-    <View>
-      <>
-        <Text>Sign up</Text>
-        <TextInput
-          autoCapitalize="none"
-          value={emailAddress}
-          placeholder="Enter email"
-          onChangeText={(email) => setEmailAddress(email)}
-        />
-        <TextInput
-          value={password}
-          placeholder="Enter password"
-          secureTextEntry={true}
-          onChangeText={(password) => setPassword(password)}
-        />
-        <TouchableOpacity onPress={onSignUpPress}>
-          <Text>Continue</Text>
-        </TouchableOpacity>
-        <View style={{ display: 'flex', flexDirection: 'row', gap: 3 }}>
-          <Text>Already have an account?</Text>
-          <Link href="/sign-in">
-            <Text>Sign in</Text>
-          </Link>
-        </View>
-      </>
-    </View>
-  )
+  // return (
+  //   <View>
+  //     <>
+  //       <Text>Sign up</Text>
+  //       <TextInput
+  //         autoCapitalize="none"
+  //         value={emailAddress}
+  //         placeholder="Enter email"
+  //         onChangeText={(email) => setEmailAddress(email)}
+  //       />
+  //       <TextInput
+  //         value={password}
+  //         placeholder="Enter password"
+  //         secureTextEntry={true}
+  //         onChangeText={(password) => setPassword(password)}
+  //       />
+  //       <TouchableOpacity onPress={onSignUpPress}>
+  //         <Text>Continue</Text>
+  //       </TouchableOpacity>
+  //       <View style={{ display: 'flex', flexDirection: 'row', gap: 3 }}>
+  //         <Text>Already have an account?</Text>
+  //         <Link href="/sign-in">
+  //           <Text>Sign in</Text>
+  //         </Link>
+  //       </View>
+  //     </>
+  //   </View>
+  // )
 }

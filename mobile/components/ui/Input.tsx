@@ -4,18 +4,20 @@ import { ThemedText } from "../ThemedText";
 import { Colors } from "@/constants/Colors";
 
 interface InputProps {
-    text: string;
+    text: string | undefined;
     label?: string;
+    isPassword?: boolean;
     onChange: (txt: string) => void;
 }
 export default function Input(props: InputProps) {
-    const { text, label, onChange } = props;
+    const { text, label, onChange, isPassword } = props;
       
     return (
         <ThemedView style={styles.titleContainer}>
             <ThemedText type="default">{label}</ThemedText>
             <TextInput
                 style={styles.input}
+                secureTextEntry={isPassword}
                 onChangeText={onChange}
                 value={text}
             /> 
@@ -29,14 +31,14 @@ const styles = StyleSheet.create({
       paddingVertical: 10,
       alignContent: 'center',
       justifyContent:'center',
-      backgroundColor: 'transparent'
+      backgroundColor:'transparent'
     },
     input: {
         height: 45, 
         width: '100%', 
         paddingHorizontal: 8,
         borderRadius: 7,
-        borderColor: Colors.common.frame, 
+        borderColor: Colors.common.frame,  
         borderWidth: 1, 
         backgroundColor: Colors.common.background,
     },
