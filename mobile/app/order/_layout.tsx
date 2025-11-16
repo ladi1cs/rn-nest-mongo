@@ -1,9 +1,8 @@
 import { Stack } from "expo-router";
-import { View } from "react-native";
 
 export default function OrderLayout() {
     return (
-        <Stack screenOptions={{ headerShown: true }}>
+        <Stack screenOptions={{ headerShown: false }}>
             <Stack.Screen
                 name="createOrder"                
                 options={{

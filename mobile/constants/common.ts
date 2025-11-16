@@ -9,5 +9,8 @@ export const Size = {
         medium: 20,
         large: 24,
         title: 28
+    },
+    height: {
+        header: 80
     }
 }

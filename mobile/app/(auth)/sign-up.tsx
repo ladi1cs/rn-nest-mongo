@@ -1,7 +1,7 @@
 import * as React from 'react'
-import { Alert, Text, TextInput, TouchableOpacity, View } from 'react-native'
+import { Alert, Text, TextInput, TouchableOpacity } from 'react-native'
 import { useSignUp } from '@clerk/clerk-expo'
-import { Link, useNavigation, useRouter } from 'expo-router'
+import { useRouter } from 'expo-router'
 import { registerUser } from '@/utils/authFB'
 import AuthForm from '@/forms/AuthForm'
 
@@ -17,18 +17,6 @@ export default function SignUpScreen() {
   // Handle submission of sign-up form
   const onSignUpPress = async (emailAddress: string, password: string) => {
     if (!isLoaded) return
-
-    // console.log(emailAddress, password)
-   
-    // const navigation = useNavigation();
-
-    // React.useLayoutEffect(() => {
-    //   navigation.setOptions({
-    //     headerTitle: '',
-    //     headerLeft: () => null,
-    //     headerBackTitleVisible: false,
-    //   });
-    // }, [navigation]);
     // Start sign-up process using email and password provided
     try {
       if(process.env.EXPO_PUBLIC_AUTH_PROVIDER === "clerk"){

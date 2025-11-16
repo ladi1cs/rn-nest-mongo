@@ -6,6 +6,7 @@ import useGetBeverageSizes from '@/queries/useGetBeverageSizes';
 import Header from '@/components/ui/Header';
 import useDeleteBeverageSize from '@/queries/useDeleteBeverageSize';
 import ListItem from '@/components/ListItem';
+import AppHeader from '@/components/AppHeader';
 
 export default function BeverageSizesScreen() {
     const router = useRouter();
@@ -30,15 +31,17 @@ export default function BeverageSizesScreen() {
     }
 
     return (
-        <>
-            <Header title="List of Beverage Sizes" onAddClick={()=>router.navigate("/beverageSize/addBeverageSize")}/>
-            <ScrollView>
-                <FlatList 
-                    data={beverageSizes}
-                    renderItem={({item}) => renderBeverageSizeItem(item)}
-                />        
-            </ScrollView>
-        </>
+      <AppHeader
+            headerBgColor={{ light: 'lightblue', dark: 'gray' }}
+            showMenu={true} >
+        <Header title="List of Beverage Sizes" onAddClick={()=>router.navigate("/beverageSize/addBeverageSize")}/>
+        <ScrollView>
+            <FlatList 
+                data={beverageSizes}
+                renderItem={({item}) => renderBeverageSizeItem(item)}
+            />        
+        </ScrollView>
+      </AppHeader>
     );
 }
 

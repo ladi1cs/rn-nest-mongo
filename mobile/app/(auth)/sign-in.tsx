@@ -1,24 +1,19 @@
 import { useSignIn } from '@clerk/clerk-expo'
-import { Link, useRouter } from 'expo-router'
+import { useRouter } from 'expo-router'
 import { Alert, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import React, { useState } from 'react'
-import { IClerkError } from '@/types/clerk'
-import { loginUser } from '@/utils/authFB'
 import { useFBAuth } from '@/hooks/useFBAuth'
-//import useFBAuth from '@/hooks/useFBAuth'
 import AuthForm from '@/forms/AuthForm';
 
 export default function Page() {
   const { signIn, setActive, isLoaded } = useSignIn();
   const router = useRouter();
-  const { 
-    //onLogin
-    login } = useFBAuth();
+  const { login } = useFBAuth();
 
-  const [emailAddress, setEmailAddress] = useState('')
-  const [password, setPassword] = useState('')
+  const [emailAddress, setEmailAddress] = useState('');
+  const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
-  // Handle the submission of the sign-in form
+  
   const onSignInPress = async () => {
     if (!isLoaded) return
 
@@ -41,7 +36,6 @@ export default function Page() {
           console.error(JSON.stringify(signInAttempt, null, 2))
         }
       } else {
-        //await loginUser(emailAddress, password);
         await login(emailAddress, password);
         router.replace('/');
       }
@@ -56,20 +50,6 @@ export default function Page() {
   }
 
   const handleLogin = async (email: string, password: string) => {
-    // try {
-    //   setError(null);
-    //   //await loginUser(email, password);
-    //   //await login(emailAddress, password);
-    //   await login(email, password);
-    //   console.log('handleLogin');
-    //   router.replace('/');
-    // } catch (e: any) {
-    //   setError(e.message || "Login failed.");
-    //   console.error(JSON.stringify(e.message, null, 2))
-    //   //       }
-    // }
-
-
     if (!isLoaded) {
       return
     }
@@ -93,7 +73,6 @@ export default function Page() {
           console.error(JSON.stringify(signInAttempt, null, 2))
         }
       } else {
-        //await loginUser(emailAddress, password);
         await login(email, password);
         router.replace('/');
       }

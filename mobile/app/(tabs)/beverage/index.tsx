@@ -10,6 +10,7 @@ import useGetBeverageSizes from '@/queries/useGetBeverageSizes';
 import { useMemo } from 'react';
 import Header from '@/components/ui/Header';
 import ListItem from '@/components/ListItem';
+import AppHeader from '@/components/AppHeader';
 
 export default function TabTwoScreen() {
     const router = useRouter();
@@ -77,7 +78,9 @@ export default function TabTwoScreen() {
     }
 
     return (
-        <>
+        <AppHeader
+            headerBgColor={{ light: 'lightblue', dark: 'gray' }}
+            showMenu={true} >
             <Header title="List of Beverages" onAddClick={()=>router.navigate("/beverage/addBeverage")}/>
             <ScrollView>
                 <FlatList 
@@ -85,7 +88,7 @@ export default function TabTwoScreen() {
                     renderItem={({item}) => renderBeverageItem(item)}
                 />        
             </ScrollView>
-        </>
+        </AppHeader>
     );
 }
 

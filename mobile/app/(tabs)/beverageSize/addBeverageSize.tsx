@@ -9,6 +9,7 @@ import {
   useGetBeverageSize,
   useUpdateBeverageSize 
 } from '@/queries';
+import Header from '@/components/ui/Header';
 
 export default function AddBeverageSize() {
 
@@ -43,6 +44,7 @@ export default function AddBeverageSize() {
 
   return (
     <View style={styles.container}>
+      <Header title="Add Beverage Size" />
       <Input text={sizeName} label="Size Name" onChange={(txt) => setSizeName(txt)}/>
       <Input text={sizePrice} label="Price" onChange={(txt) => setSizePrice(txt)}/>
       <View style={styles.buttons}>
@@ -58,6 +60,7 @@ const styles = StyleSheet.create({
     flex: 1,    
     alignItems: 'center',
     justifyContent: 'center',
+    paddingTop: 100
   },
   buttons: {
     flex: 1,
