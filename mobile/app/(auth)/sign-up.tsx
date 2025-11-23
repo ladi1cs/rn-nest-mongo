@@ -87,34 +87,8 @@ export default function SignUpScreen() {
     )
   }
  
-  return (<AuthForm onSignup={onSignUpPress} onLogin={() => router.navigate('/(auth)/sign-in')} isLogin={false}/>)
-
-  // return (
-  //   <View>
-  //     <>
-  //       <Text>Sign up</Text>
-  //       <TextInput
-  //         autoCapitalize="none"
-  //         value={emailAddress}
-  //         placeholder="Enter email"
-  //         onChangeText={(email) => setEmailAddress(email)}
-  //       />
-  //       <TextInput
-  //         value={password}
-  //         placeholder="Enter password"
-  //         secureTextEntry={true}
-  //         onChangeText={(password) => setPassword(password)}
-  //       />
-  //       <TouchableOpacity onPress={onSignUpPress}>
-  //         <Text>Continue</Text>
-  //       </TouchableOpacity>
-  //       <View style={{ display: 'flex', flexDirection: 'row', gap: 3 }}>
-  //         <Text>Already have an account?</Text>
-  //         <Link href="/sign-in">
-  //           <Text>Sign in</Text>
-  //         </Link>
-  //       </View>
-  //     </>
-  //   </View>
-  // )
+  return (<AuthForm 
+    onSignup={onSignUpPress} 
+    onLogin={() => router.navigate('/(auth)/sign-in')} 
+    isLogin={false}/>)
 }
